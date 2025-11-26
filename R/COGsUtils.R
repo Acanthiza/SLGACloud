@@ -3,6 +3,9 @@
 #' Load a raster dataset from a COG URL
 #' @description Uses the 'terra::rast' function and prepends the '/vsicurl/' bit to save you doing it manually
 #' @param url Web location of the Cloud Optimised Geotiff
+#' @param api_key Character. api key for accessing (some) TERN data. To request
+#' an API key, go to https://account.tern.org.au/authenticated_user/apikeys and
+#' click on "Sign In" in the upper right corner.
 #' @return SpatRaster
 #' @author Ross Searle
 #' @examples
@@ -11,8 +14,9 @@
 #' }
 #' @export
 
-cogLoad <- function(url=NULL){
+cogLoad <- function(url=NULL, api_key=NULL){
 
+  if(!is.null(api_key)) url <- gsub("https://", paste0("https://apikey:", api_key, "@"), x = url)
   r <- terra::rast(paste0('/vsicurl/', url))
   return(r)
 }
